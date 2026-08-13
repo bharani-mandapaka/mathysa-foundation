@@ -2,6 +2,8 @@
 
 > Shelter in Every Storm — a Chennai monsoon relief initiative.
 
+**🌐 Live site — [project-pmhd7.vercel.app](https://project-pmhd7.vercel.app/)**
+
 Landing page for the **Matsya Foundation**, a humanitarian foundation based in Chennai, Tamil Nadu, that provides clothing, shelter materials, and food to families affected by monsoon flooding.
 
 Named after Matsya, Vishnu's first avatar — the great fish who guided humanity through the primordial flood.
@@ -65,6 +67,16 @@ python -m http.server 8000
 ```
 
 Then visit `http://localhost:8000`.
+
+---
+
+## Deployment
+
+Deployed on **Vercel** at **[project-pmhd7.vercel.app](https://project-pmhd7.vercel.app/)**, served straight from `main`.
+
+No build configuration is needed — Vercel serves `index.html` from the repo root as-is, and every push to `main` redeploys automatically.
+
+One thing to be aware of: the files in `versions/` are also publicly reachable at their own paths (`/versions/matsya-foundation-v1.html`, `/versions/matsya-foundation-v2.html`). That's harmless, but the older draft is live on the internet alongside the current site. Add a `vercel.json` rewrite if you'd rather it weren't.
 
 ---
 
