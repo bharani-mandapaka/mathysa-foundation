@@ -1,0 +1,17 @@
+# Local tooling
+.claude/settings.local.json
+
+# Redundant archive — contains the same HTML files already tracked in versions/
+files.zip
+
+# OS cruft
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~

@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matsya Foundation — Shelter in Every Storm</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --deep: #080e1a;
+  --navy: #0f1d35;
+  --ocean: #162a4a;
+  --storm: #1e3a5f;
+  --teal: #1a8a9a;
+  --teal-glow: #22b8cc;
+  --gold: #d4a24c;
+  --gold-bright: #f0c050;
+  --ember: #e8734a;
+  --sand: #f0e6d2;
+  --cream: #faf7f0;
+  --white: #ffffff;
+  --text: #1a1a1a;
+  --text-mid: #555;
+  --text-light: #888;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'Instrument Sans', system-ui, sans-serif;
+  --radius: 12px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:var(--sans); color:var(--text); background:var(--cream); overflow-x:hidden; }
+
+/* ─── NAV ─── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:1rem 5%;
+  background:transparent;
+  transition:all 0.4s;
+}
+nav.solid {
+  background:rgba(8,14,26,0.95);
+  backdrop-filter:blur(20px);
+  box-shadow:0 1px 30px rgba(0,0,0,0.3);
+}
+.nav-logo {
+  font-family:var(--serif); font-size:1.5rem;
+  color:var(--gold); letter-spacing:0.02em;
+}
+.nav-logo span { color:rgba(240,230,210,0.7); font-family:var(--sans); font-weight:400; font-size:0.85rem; margin-left:0.5rem; letter-spacing:0.08em; text-transform:uppercase; }
+.nav-links { display:flex; gap:2rem; align-items:center; }
+.nav-links a { color:rgba(240,230,210,0.7); text-decoration:none; font-size:0.82rem; font-weight:500; letter-spacing:0.05em; text-transform:uppercase; transition:color 0.3s; }
+.nav-links a:hover { color:var(--gold-bright); }
+.nav-donate {
+  background:var(--gold) !important; color:var(--deep) !important;
+  padding:0.5rem 1.3rem !important; border-radius:6px;
+  font-weight:700 !important; letter-spacing:0.03em !important;
+  transition:all 0.3s !important;
+}
+.nav-donate:hover { background:var(--gold-bright) !important; transform:translateY(-1px) !important; }
+.hamburger { display:none; cursor:pointer; flex-direction:column; gap:5px; background:none; border:none; }
+.hamburger span { width:22px; height:2px; background:var(--sand); transition:0.3s; display:block; }
+
+/* ─── HERO ─── */
+.hero {
+  position:relative; min-height:100vh;
+  display:flex; align-items:center;
+  background:var(--deep); overflow:hidden;
+}
+.hero-bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 50% 70% at 20% 80%, rgba(26,138,154,0.15), transparent),
+    radial-gradient(ellipse 40% 40% at 80% 20%, rgba(22,42,74,0.6), transparent),
+    linear-gradient(180deg, var(--deep) 0%, var(--navy) 60%, var(--ocean) 100%);
+}
+.hero-rain {
+  position:absolute; inset:0; opacity:0.08;
+  background-image: repeating-linear-gradient(
+    transparent, transparent 3px,
+    rgba(200,200,255,0.15) 3px, rgba(200,200,255,0.15) 4px
+  );
+  background-size: 1px 30px;
+  animation: rain-fall 1.5s linear infinite;
+}
+@keyframes rain-fall { to { background-position: 0 30px; } }
+
+.hero-content {
+  position:relative; z-index:2;
+  padding:0 5%; max-width:800px;
+}
+.hero-badge {
+  display:inline-block;
+  background:rgba(212,162,76,0.12); border:1px solid rgba(212,162,76,0.25);
+  padding:0.4rem 1rem; border-radius:50px;
+  font-size:0.75rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:2rem;
+  opacity:0; animation: fadeIn 0.8s 0.3s forwards;
+}
+.hero h1 {
+  font-family:var(--serif); font-size:clamp(2.5rem,5.5vw,4.5rem);
+  color:var(--white); line-height:1.1; margin-bottom:1.5rem;
+  opacity:0; animation: fadeIn 0.8s 0.5s forwards;
+}
+.hero h1 .highlight {
+  color:var(--gold-bright);
+  position:relative;
+}
+.hero-stat-line {
+  font-size:1.15rem; color:rgba(240,230,210,0.6);
+  line-height:1.7; margin-bottom:2.5rem; max-width:600px;
+  opacity:0; animation: fadeIn 0.8s 0.7s forwards;
+}
+.hero-stat-line strong { color:var(--ember); font-weight:700; }
+.hero-ctas {
+  display:flex; gap:1rem; flex-wrap:wrap;
+  opacity:0; animation: fadeIn 0.8s 0.9s forwards;
+}
+.btn {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  padding:0.85rem 1.8rem; font-family:var(--sans); font-size:0.9rem; font-weight:600;
+  text-decoration:none; border-radius:8px; letter-spacing:0.02em;
+  transition:all 0.3s; cursor:pointer; border:none;
+}
+.btn-gold { background:var(--gold); color:var(--deep); }
+.btn-gold:hover { background:var(--gold-bright); transform:translateY(-2px); box-shadow:0 8px 30px rgba(212,162,76,0.3); }
+.btn-ghost { border:1.5px solid rgba(240,230,210,0.3); color:var(--sand); background:transparent; }
+.btn-ghost:hover { border-color:var(--gold); color:var(--gold); }
+.btn-ember { background:var(--ember); color:var(--white); }
+.btn-ember:hover { background:#d4623a; transform:translateY(-2px); box-shadow:0 8px 30px rgba(232,115,74,0.3); }
+
+.hero-scroll-hint {
+  position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%);
+  z-index:2; text-align:center;
+  opacity:0; animation: fadeIn 1s 1.5s forwards;
+}
+.hero-scroll-hint span { display:block; font-size:0.7rem; color:rgba(240,230,210,0.35); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.5rem; }
+.scroll-arrow { width:20px; height:20px; border-right:2px solid rgba(240,230,210,0.25); border-bottom:2px solid rgba(240,230,210,0.25); transform:rotate(45deg); margin:0 auto; animation:bounce-arrow 2s infinite; }
+@keyframes bounce-arrow { 0%,100%{transform:rotate(45deg) translateY(0)} 50%{transform:rotate(45deg) translateY(6px)} }
+
+@keyframes fadeIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+/* ─── CRISIS COUNTER SECTION ─── */
+.crisis {
+  background:var(--deep); padding:6rem 5%; position:relative;
+  border-top:1px solid rgba(240,230,210,0.05);
+}
+.crisis-label {
+  font-size:0.72rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--ember); margin-bottom:0.8rem;
+}
+.crisis-title {
+  font-family:var(--serif); font-size:clamp(1.8rem,3.5vw,2.8rem);
+  color:var(--white); line-height:1.15; margin-bottom:1rem;
+}
+.crisis-sub {
+  font-size:1rem; color:rgba(240,230,210,0.5); max-width:600px; line-height:1.7;
+  margin-bottom:3.5rem;
+}
+.counter-grid {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem;
+}
+.counter-card {
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(240,230,210,0.06);
+  border-radius:var(--radius); padding:2rem 1.5rem;
+  text-align:center;
+  transition:all 0.4s;
+}
+.counter-card:hover {
+  background:rgba(255,255,255,0.06);
+  border-color:rgba(212,162,76,0.2);
+  transform:translateY(-4px);
+}
+.counter-num {
+  font-family:var(--serif); font-size:clamp(2rem,3.5vw,3rem);
+  color:var(--gold-bright); line-height:1;
+  margin-bottom:0.4rem;
+}
+.counter-num .unit { font-size:0.5em; color:var(--ember); }
+.counter-label {
+  font-size:0.8rem; color:rgba(240,230,210,0.45);
+  line-height:1.45;
+}
+.counter-source {
+  font-size:0.65rem; color:rgba(240,230,210,0.2);
+  margin-top:0.5rem; font-style:italic;
+}
+.crisis-chennai {
+  margin-top:3.5rem; padding:2rem;
+  background:linear-gradient(135deg, rgba(232,115,74,0.08), rgba(26,138,154,0.06));
+  border-left:3px solid var(--ember);
+  border-radius:0 var(--radius) var(--radius) 0;
+}
+.crisis-chennai h3 {
+  font-family:var(--serif); font-size:1.3rem; color:var(--white); margin-bottom:0.5rem;
+}
+.crisis-chennai p {
+  font-size:0.92rem; color:rgba(240,230,210,0.55); line-height:1.7;
+}
+.flood-years {
+  display:flex; gap:0.8rem; margin-top:1rem; flex-wrap:wrap;
+}
+.flood-year {
+  background:rgba(232,115,74,0.12); border:1px solid rgba(232,115,74,0.25);
+  padding:0.35rem 0.9rem; border-radius:50px;
+  font-size:0.82rem; font-weight:600; color:var(--ember);
+}
+
+/* ─── HUMAN COST ─── */
+.human-cost {
+  background:var(--cream); padding:6rem 5%;
+}
+.section-container { max-width:1100px; margin:0 auto; }
+.hc-header { text-align:center; margin-bottom:4rem; }
+.hc-label {
+  font-size:0.72rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--teal); margin-bottom:0.8rem;
+}
+.hc-title {
+  font-family:var(--serif); font-size:clamp(1.8rem,3.5vw,2.8rem);
+  color:var(--text); line-height:1.15; margin-bottom:1rem;
+}
+.hc-sub { font-size:1rem; color:var(--text-mid); max-width:600px; margin:0 auto; line-height:1.7; }
+
+.impact-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+.impact-card {
+  background:var(--white); border-radius:var(--radius);
+  overflow:hidden; transition:all 0.4s;
+  box-shadow:0 2px 20px rgba(0,0,0,0.04);
+  border:1px solid rgba(0,0,0,0.04);
+}
+.impact-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(0,0,0,0.08); }
+.card-top {
+  padding:2rem 1.8rem 1.5rem;
+  background:linear-gradient(135deg, var(--navy), var(--storm));
+  position:relative;
+}
+.card-top-icon {
+  font-size:2rem; margin-bottom:1rem;
+}
+.card-top h3 {
+  font-family:var(--serif); font-size:1.5rem; color:var(--white);
+  margin-bottom:0.5rem;
+}
+.card-top .problem {
+  font-size:0.88rem; color:rgba(240,230,210,0.6); line-height:1.6;
+}
+.card-bottom {
+  padding:1.5rem 1.8rem 2rem;
+}
+.card-solution-label {
+  font-size:0.68rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase;
+  color:var(--teal); margin-bottom:0.6rem;
+}
+.card-bottom p {
+  font-size:0.9rem; color:var(--text-mid); line-height:1.65;
+}
+.card-stat {
+  margin-top:1rem; padding:0.8rem 1rem;
+  background:rgba(26,138,154,0.06); border-radius:8px;
+  font-size:0.82rem; color:var(--teal);
+  display:flex; align-items:center; gap:0.5rem;
+}
+.card-stat strong { font-family:var(--serif); font-size:1.1rem; }
+
+/* ─── DONATION CALCULATOR ─── */
+.calculator {
+  background:var(--deep); padding:6rem 5%;
+  position:relative; overflow:hidden;
+}
+.calculator::before {
+  content:''; position:absolute; top:-200px; right:-200px;
+  width:500px; height:500px;
+  background:radial-gradient(circle, rgba(212,162,76,0.06), transparent 70%);
+  border-radius:50%;
+}
+.calc-grid {
+  max-width:1000px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center;
+}
+.calc-left {}
+.calc-label {
+  font-size:0.72rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:0.8rem;
+}
+.calc-title {
+  font-family:var(--serif); font-size:clamp(1.8rem,3vw,2.5rem);
+  color:var(--white); line-height:1.15; margin-bottom:1rem;
+}
+.calc-sub { font-size:0.95rem; color:rgba(240,230,210,0.5); line-height:1.7; margin-bottom:2rem; }
+
+.calc-right {
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(240,230,210,0.08);
+  border-radius:16px; padding:2.5rem;
+}
+.calc-amount-display {
+  text-align:center; margin-bottom:2rem;
+}
+.calc-amount-display .currency { font-family:var(--serif); font-size:3.5rem; color:var(--gold-bright); }
+.slider-wrap { margin-bottom:2rem; }
+.slider-wrap input[type=range] {
+  -webkit-appearance:none; width:100%; height:6px;
+  background:linear-gradient(90deg, var(--gold), var(--ember));
+  border-radius:3px; outline:none;
+}
+.slider-wrap input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance:none; width:24px; height:24px;
+  background:var(--gold-bright); border-radius:50%;
+  cursor:pointer; box-shadow:0 2px 10px rgba(212,162,76,0.4);
+}
+.slider-presets {
+  display:flex; gap:0.5rem; margin-bottom:2rem; flex-wrap:wrap;
+}
+.preset-btn {
+  padding:0.4rem 1rem; border-radius:50px;
+  background:rgba(255,255,255,0.06); border:1px solid rgba(240,230,210,0.1);
+  color:rgba(240,230,210,0.6); font-size:0.82rem; font-weight:500;
+  cursor:pointer; transition:all 0.3s; font-family:var(--sans);
+}
+.preset-btn:hover, .preset-btn.active {
+  background:rgba(212,162,76,0.15); border-color:var(--gold);
+  color:var(--gold);
+}
+.impact-breakdown {
+  display:flex; flex-direction:column; gap:0.8rem;
+  margin-bottom:2rem;
+}
+.impact-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:0.7rem 0;
+  border-bottom:1px solid rgba(240,230,210,0.05);
+}
+.impact-row-left {
+  display:flex; align-items:center; gap:0.6rem;
+  font-size:0.88rem; color:rgba(240,230,210,0.6);
+}
+.impact-row-num {
+  font-family:var(--serif); font-size:1.1rem; color:var(--gold-bright); font-weight:700;
+}
+.calc-donate-btn {
+  width:100%; padding:1rem; border:none; border-radius:10px;
+  background:linear-gradient(135deg, var(--gold), var(--ember));
+  color:var(--white); font-family:var(--sans); font-size:1rem; font-weight:700;
+  cursor:pointer; letter-spacing:0.03em;
+  transition:all 0.3s;
+}
+.calc-donate-btn:hover { transform:translateY(-2px); box-shadow:0 10px 30px rgba(212,162,76,0.3); }
+
+/* ─── MATSYA STORY ─── */
+.matsya-story {
+  background:var(--white); padding:6rem 5%;
+}
+.matsya-grid {
+  max-width:1100px; margin:0 auto;
+  display:grid; grid-template-columns:1.2fr 1fr; gap:4rem; align-items:center;
+}
+.matsya-text {}
+.matsya-label {
+  font-size:0.72rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:0.8rem;
+}
+.matsya-title {
+  font-family:var(--serif); font-size:clamp(1.8rem,3vw,2.5rem);
+  color:var(--text); line-height:1.15; margin-bottom:1.5rem;
+}
+.matsya-text p {
+  font-size:0.95rem; color:var(--text-mid); line-height:1.8; margin-bottom:1rem;
+}
+.matsya-timeline {
+  display:flex; flex-direction:column; gap:0;
+}
+.mt-item {
+  display:flex; gap:1.5rem; position:relative;
+}
+.mt-line {
+  display:flex; flex-direction:column; align-items:center; width:40px; flex-shrink:0;
+}
+.mt-dot {
+  width:14px; height:14px; border-radius:50%;
+  background:var(--gold); border:3px solid var(--cream);
+  box-shadow:0 0 0 2px var(--gold);
+  z-index:1;
+}
+.mt-connector {
+  width:2px; flex:1; background:linear-gradient(180deg, var(--gold), rgba(212,162,76,0.15));
+}
+.mt-content {
+  padding-bottom:2rem;
+}
+.mt-month {
+  font-size:0.72rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:0.3rem;
+}
+.mt-content h4 {
+  font-family:var(--serif); font-size:1.1rem; color:var(--text); margin-bottom:0.3rem;
+}
+.mt-content p { font-size:0.85rem; color:var(--text-light); line-height:1.55; }
+
+/* ─── HOW WE WORK ─── */
+.process {
+  background:var(--cream); padding:6rem 5%;
+}
+.process-header { text-align:center; margin-bottom:4rem; }
+.process-label {
+  font-size:0.72rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--teal); margin-bottom:0.8rem;
+}
+.process-title {
+  font-family:var(--serif); font-size:clamp(1.8rem,3.5vw,2.8rem);
+  color:var(--text); line-height:1.15; margin-bottom:1rem;
+}
+.steps-row {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+  max-width:1000px; margin:0 auto; position:relative;
+}
+.steps-row::before {
+  content:''; position:absolute; top:32px; left:12.5%; right:12.5%;
+  height:2px; background:linear-gradient(90deg, var(--teal), var(--gold));
+  opacity:0.2;
+}
+.step-item { text-align:center; padding:0 1rem; position:relative; }
+.step-circle {
+  width:64px; height:64px; border-radius:50%;
+  background:var(--white); border:2px solid var(--teal);
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto 1.2rem; position:relative; z-index:2;
+  font-size:1.5rem;
+  transition:all 0.3s;
+}
+.step-item:hover .step-circle { background:var(--teal); transform:scale(1.08); }
+.step-item h3 { font-family:var(--serif); font-size:1.05rem; color:var(--text); margin-bottom:0.4rem; }
+.step-item p { font-size:0.82rem; color:var(--text-light); line-height:1.55; }
+
+/* ─── GET INVOLVED ─── */
+.involve {
+  background:linear-gradient(170deg, var(--navy) 0%, var(--storm) 100%);
+  padding:6rem 5%;
+}
+.involve-header { text-align:center; margin-bottom:3rem; }
+.involve-label {
+  font-size:0.72rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:0.8rem;
+}
+.involve-title {
+  font-family:var(--serif); font-size:clamp(1.8rem,3.5vw,2.8rem);
+  color:var(--white); line-height:1.15;
+}
+.involve-cards {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem;
+  max-width:1100px; margin:0 auto;
+}
+.involve-card {
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(240,230,210,0.08);
+  border-radius:var(--radius); padding:2.2rem;
+  transition:all 0.4s;
+}
+.involve-card:hover {
+  background:rgba(255,255,255,0.08);
+  border-color:rgba(212,162,76,0.25);
+  transform:translateY(-4px);
+}
+.involve-card-icon { font-size:2rem; margin-bottom:1rem; }
+.involve-card h3 { font-family:var(--serif); font-size:1.3rem; color:var(--white); margin-bottom:0.5rem; }
+.involve-card p { font-size:0.88rem; color:rgba(240,230,210,0.5); line-height:1.65; margin-bottom:1.5rem; }
+.involve-card .btn { width:100%; justify-content:center; }
+
+/* ─── TRUST BAR ─── */
+.trust {
+  background:var(--deep); padding:3rem 5%;
+  border-top:1px solid rgba(240,230,210,0.05);
+}
+.trust-inner {
+  max-width:1100px; margin:0 auto;
+  display:flex; justify-content:center; gap:3rem; flex-wrap:wrap;
+  align-items:center;
+}
+.trust-item {
+  display:flex; align-items:center; gap:0.6rem;
+  font-size:0.82rem; color:rgba(240,230,210,0.35);
+}
+.trust-item strong { color:rgba(240,230,210,0.6); }
+
+/* ─── FOOTER ─── */
+footer {
+  background:var(--deep); color:rgba(240,230,210,0.4);
+  padding:4rem 5% 2rem;
+  border-top:1px solid rgba(240,230,210,0.05);
+}
+.footer-grid {
+  max-width:1100px; margin:0 auto;
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem;
+}
+.footer-brand-name {
+  font-family:var(--serif); font-size:1.4rem; color:var(--gold); margin-bottom:1rem;
+}
+.footer-brand p { font-size:0.85rem; line-height:1.65; max-width:300px; }
+footer h4 { font-family:var(--serif); font-size:0.95rem; color:var(--sand); margin-bottom:0.8rem; }
+.footer-links { display:flex; flex-direction:column; gap:0.5rem; }
+.footer-links a { color:rgba(240,230,210,0.4); text-decoration:none; font-size:0.85rem; transition:color 0.3s; }
+.footer-links a:hover { color:var(--gold); }
+.footer-bottom {
+  max-width:1100px; margin:3rem auto 0;
+  padding-top:1.5rem;
+  border-top:1px solid rgba(240,230,210,0.06);
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:0.78rem;
+}
+.footer-bottom-links { display:flex; gap:1.5rem; }
+.footer-bottom-links a { color:rgba(240,230,210,0.3); text-decoration:none; }
+.footer-bottom-links a:hover { color:var(--gold); }
+.data-note {
+  max-width:1100px; margin:2rem auto 0;
+  font-size:0.7rem; color:rgba(240,230,210,0.2); line-height:1.6;
+}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+  opacity:0; transform:translateY(30px);
+  transition:opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.vis { opacity:1; transform:translateY(0); }
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px) {
+  .nav-links {
+    display:none; position:fixed; top:0; left:0; right:0; bottom:0;
+    background:rgba(8,14,26,0.97); flex-direction:column;
+    align-items:center; justify-content:center; gap:2rem;
+  }
+  .nav-links.open { display:flex; }
+  .hamburger { display:flex; }
+  .counter-grid { grid-template-columns:1fr 1fr; }
+  .impact-cards { grid-template-columns:1fr; }
+  .calc-grid { grid-template-columns:1fr; gap:2.5rem; }
+  .matsya-grid { grid-template-columns:1fr; gap:2.5rem; }
+  .steps-row { grid-template-columns:1fr 1fr; gap:2rem; }
+  .steps-row::before { display:none; }
+  .involve-cards { grid-template-columns:1fr; }
+  .footer-grid { grid-template-columns:1fr 1fr; gap:2rem; }
+}
+@media(max-width:600px) {
+  .counter-grid { grid-template-columns:1fr; }
+  .steps-row { grid-template-columns:1fr; }
+  section, .crisis, .human-cost, .calculator, .matsya-story, .process, .involve { padding:4rem 5%; }
+  .footer-grid { grid-template-columns:1fr; }
+  .footer-bottom { flex-direction:column; gap:0.8rem; text-align:center; }
+  .trust-inner { flex-direction:column; gap:1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Matsya<span>Foundation</span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="#crisis">The Crisis</a>
+    <a href="#impact">Impact</a>
+    <a href="#calculator">Your Impact</a>
+    <a href="#matsya">Project Matsya</a>
+    <a href="#involve" class="nav-donate">Donate Now</a>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-rain"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Chennai Monsoon Relief Initiative</div>
+    <h1>Every monsoon,<br>millions lose <span class="highlight">everything.</span></h1>
+    <p class="hero-stat-line">India loses an average of <strong>1,600 lives</strong> to floods every year. In Chennai alone, <strong>4 million people</strong> were affected in a single flood event. We're building a safety net for those who have none.</p>
+    <div class="hero-ctas">
+      <a href="#calculator" class="btn btn-gold">See Your Impact →</a>
+      <a href="#crisis" class="btn btn-ghost">See the Numbers</a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>Scroll to see the crisis</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- CRISIS: DATA COUNTERS -->
+<section class="crisis" id="crisis">
+  <div class="section-container">
+    <div class="crisis-label reveal">The Scale of the Problem</div>
+    <h2 class="crisis-title reveal">India is the world's most<br>flood-affected country.</h2>
+    <p class="crisis-sub reveal">One-fifth of all global flood deaths occur in India. Every monsoon season from June to September brings devastation that disproportionately hits those who can least afford it.</p>
+
+    <div class="counter-grid">
+      <div class="counter-card reveal">
+        <div class="counter-num"><span class="count" data-target="1600">0</span>+</div>
+        <div class="counter-label">Lives lost to floods in India every year on average</div>
+        <div class="counter-source">NDMA / CWC, 1953–2016</div>
+      </div>
+      <div class="counter-card reveal">
+        <div class="counter-num"><span class="count" data-target="40">0</span><span class="unit"> million ha</span></div>
+        <div class="counter-label">Of India's land area is flood-prone — 12% of the country</div>
+        <div class="counter-source">NDMA</div>
+      </div>
+      <div class="counter-card reveal">
+        <div class="counter-num"><span class="count" data-target="5.4">0</span><span class="unit"> million</span></div>
+        <div class="counter-label">People displaced by floods in India in a single year (2020)</div>
+        <div class="counter-source">Internal Displacement Monitoring Centre</div>
+      </div>
+      <div class="counter-card reveal">
+        <div class="counter-num">₹<span class="count" data-target="4745">0</span><span class="unit"> Cr</span></div>
+        <div class="counter-label">Average annual flood damage (1996–2005), up 163% from prior decades</div>
+        <div class="counter-source">NDMA</div>
+      </div>
+    </div>
+
+    <div class="crisis-chennai reveal">
+      <h3>Chennai: Ground Zero for Monsoon Devastation</h3>
+      <p>In 2015, Chennai experienced its worst flood in over a century — affecting 4 million people, displacing 1.8 million, claiming over 470 lives, and causing $3 billion in economic damage. But that wasn't an outlier. Chennai has flooded severely in each of the last four flood cycles. The city has identified 4,000 roads as flood-prone low-lying areas. This is not a question of <em>if</em> — it's <em>when</em>.</p>
+      <div class="flood-years">
+        <span class="flood-year">2015</span>
+        <span class="flood-year">2019</span>
+        <span class="flood-year">2021</span>
+        <span class="flood-year">2023</span>
+        <span class="flood-year" style="background:rgba(212,162,76,0.15);border-color:rgba(212,162,76,0.4);color:var(--gold);">2026 → Are we ready?</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HUMAN COST -->
+<section class="human-cost" id="impact">
+  <div class="section-container">
+    <div class="hc-header">
+      <div class="hc-label reveal">What Floods Take Away</div>
+      <h2 class="hc-title reveal">The most vulnerable lose<br>the most basic things.</h2>
+      <p class="hc-sub reveal">When floodwater rises, low-income families lose everything — and the three most urgent needs are always the same. This is exactly what the Matsya Foundation addresses.</p>
+    </div>
+
+    <div class="impact-cards">
+      <!-- CLOTHING -->
+      <div class="impact-card reveal">
+        <div class="card-top">
+          <div class="card-top-icon">🧥</div>
+          <h3>Clothing</h3>
+          <p class="problem">Families flee with only what they're wearing. Waterlogged homes destroy all stored clothing. People in relief camps go days without a change of clothes — stripping away basic dignity.</p>
+        </div>
+        <div class="card-bottom">
+          <div class="card-solution-label">What We Do</div>
+          <p>We collect clothing from apartments across Chennai, carefully sort by gender, age and condition, and distribute to families in need — clean, dignified, and ready to wear.</p>
+          <div class="card-stat">
+            <strong>₹400</strong> provides a warm blanket to one person
+          </div>
+        </div>
+      </div>
+      <!-- SHELTER -->
+      <div class="impact-card reveal" style="transition-delay:0.1s">
+        <div class="card-top">
+          <div class="card-top-icon">🏠</div>
+          <h3>Shelter</h3>
+          <p class="problem">Homes built from thatch, mud and stone suffer catastrophic damage. Walls wash away. In the 2015 Chennai flood, over 30 lakh families suffered partial or total damage to their homes.</p>
+        </div>
+        <div class="card-bottom">
+          <div class="card-solution-label">What We Do</div>
+          <p>We distribute protective sheets and tarpaulins that shield vulnerable homes from monsoon rain — the difference between livable shelter and total exposure.</p>
+          <div class="card-stat">
+            <strong>1 sheet</strong> can protect a family's home through monsoon
+          </div>
+        </div>
+      </div>
+      <!-- FOOD -->
+      <div class="impact-card reveal" style="transition-delay:0.2s">
+        <div class="card-top">
+          <div class="card-top-icon">🍚</div>
+          <h3>Food</h3>
+          <p class="problem">Crops destroyed, food stocks ruined, daily wages halted. After the 2015 Chennai flood, households saw a 32% spike in spending just to survive — many couldn't afford it.</p>
+        </div>
+        <div class="card-bottom">
+          <div class="card-solution-label">What We Do</div>
+          <p>We provide essential food supplies — rice, dal, oil, and staples — to families whose livelihoods are disrupted during the monsoon months.</p>
+          <div class="card-stat">
+            <strong>₹550</strong> feeds 50 people a meal
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATION CALCULATOR -->
+<section class="calculator" id="calculator">
+  <div class="calc-grid">
+    <div class="calc-left">
+      <div class="calc-label reveal">Your Impact</div>
+      <h2 class="calc-title reveal">See what your<br>donation can do.</h2>
+      <p class="calc-sub reveal">Every rupee goes directly to clothing, food, and shelter materials for Chennai's most vulnerable families during monsoon season. Drag the slider to see the impact of your contribution.</p>
+    </div>
+    <div class="calc-right reveal">
+      <div class="calc-amount-display">
+        <div class="currency" id="amountDisplay">₹1,000</div>
+      </div>
+      <div class="slider-wrap">
+        <input type="range" id="donationSlider" min="200" max="25000" value="1000" step="100">
+      </div>
+      <div class="slider-presets">
+        <button class="preset-btn" data-val="500">₹500</button>
+        <button class="preset-btn active" data-val="1000">₹1,000</button>
+        <button class="preset-btn" data-val="2500">₹2,500</button>
+        <button class="preset-btn" data-val="5000">₹5,000</button>
+        <button class="preset-btn" data-val="10000">₹10,000</button>
+      </div>
+      <div class="impact-breakdown">
+        <div class="impact-row">
+          <div class="impact-row-left">🧥 Families clothed</div>
+          <div class="impact-row-num" id="familiesClothed">2</div>
+        </div>
+        <div class="impact-row">
+          <div class="impact-row-left">🍚 Meals provided</div>
+          <div class="impact-row-num" id="mealsProvided">90</div>
+        </div>
+        <div class="impact-row">
+          <div class="impact-row-left">🏠 Homes protected</div>
+          <div class="impact-row-num" id="homesProtected">1</div>
+        </div>
+        <div class="impact-row" style="border:none;">
+          <div class="impact-row-left">👨‍👩‍👧‍👦 People impacted</div>
+          <div class="impact-row-num" id="peopleImpacted">8</div>
+        </div>
+      </div>
+      <button class="calc-donate-btn" onclick="document.getElementById('involve').scrollIntoView({behavior:'smooth'})">
+        Donate Now →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT MATSYA -->
+<section class="matsya-story" id="matsya">
+  <div class="matsya-grid">
+    <div class="matsya-text">
+      <div class="matsya-label reveal">Inaugural Initiative</div>
+      <h2 class="matsya-title reveal">Project Matsya</h2>
+      <p class="reveal">Named after Vishnu's first avatar — the great fish who guided humanity through the primordial flood — Project Matsya is our monsoon-season relief initiative for Chennai's most vulnerable communities.</p>
+      <p class="reveal">Like the Matsya avatar who preserved life through crisis and guided it toward renewal, we aim to be a protective force during Chennai's most dangerous months — September through November — when monsoon rains threaten the livelihoods of those who have the least.</p>
+      <p class="reveal">As our inaugural project, we partner with established NGOs and college volunteers who know these communities firsthand. Every initiative is grounded in local knowledge, delivered with dignity, and designed to build lasting trust.</p>
+    </div>
+    <div class="matsya-timeline">
+      <div class="mt-item reveal">
+        <div class="mt-line"><div class="mt-dot"></div><div class="mt-connector"></div></div>
+        <div class="mt-content">
+          <div class="mt-month">June – August</div>
+          <h4>Collect & Prepare</h4>
+          <p>Partner with apartments and colleges across Chennai to gather clothing and supplies. Sort by need.</p>
+        </div>
+      </div>
+      <div class="mt-item reveal">
+        <div class="mt-line"><div class="mt-dot"></div><div class="mt-connector"></div></div>
+        <div class="mt-content">
+          <div class="mt-month">September</div>
+          <h4>Monsoon Begins</h4>
+          <p>Deploy clothing and protective sheets to families in flood-prone areas before the worst hits.</p>
+        </div>
+      </div>
+      <div class="mt-item reveal">
+        <div class="mt-line"><div class="mt-dot"></div><div class="mt-connector"></div></div>
+        <div class="mt-content">
+          <div class="mt-month">October – November</div>
+          <h4>Active Relief</h4>
+          <p>Distribute food supplies and additional clothing as monsoon intensifies. Work with NGO partners on the ground.</p>
+        </div>
+      </div>
+      <div class="mt-item reveal">
+        <div class="mt-line"><div class="mt-dot"></div><div class="mt-connector" style="background:rgba(212,162,76,0.08)"></div></div>
+        <div class="mt-content">
+          <div class="mt-month">December</div>
+          <h4>Assess & Report</h4>
+          <p>Publish full impact report. Document families served, supplies distributed, and lessons learned for next cycle.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE WORK -->
+<section class="process" id="process">
+  <div class="section-container">
+    <div class="process-header">
+      <div class="process-label reveal">Transparent & Accountable</div>
+      <h2 class="process-title reveal">How We Work</h2>
+    </div>
+    <div class="steps-row">
+      <div class="step-item reveal">
+        <div class="step-circle">📦</div>
+        <h3>Collect</h3>
+        <p>Partner with apartments and communities across Chennai to gather clothing and supplies.</p>
+      </div>
+      <div class="step-item reveal" style="transition-delay:0.1s">
+        <div class="step-circle">🔍</div>
+        <h3>Sort & Prepare</h3>
+        <p>Categorise every item by gender, age, and condition. Only distribute what's clean and usable.</p>
+      </div>
+      <div class="step-item reveal" style="transition-delay:0.2s">
+        <div class="step-circle">🤝</div>
+        <h3>Partner</h3>
+        <p>Work with established NGOs and college volunteers who know each community's needs firsthand.</p>
+      </div>
+      <div class="step-item reveal" style="transition-delay:0.3s">
+        <div class="step-circle">💛</div>
+        <h3>Deliver</h3>
+        <p>Distribute directly to families with dignity and care. Document impact. Report back to donors.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GET INVOLVED -->
+<section class="involve" id="involve">
+  <div class="section-container">
+    <div class="involve-header">
+      <div class="involve-label reveal">Join the Mission</div>
+      <h2 class="involve-title reveal">Three Ways to Help</h2>
+    </div>
+    <div class="involve-cards">
+      <div class="involve-card reveal">
+        <div class="involve-card-icon">💰</div>
+        <h3>Donate</h3>
+        <p>Every contribution goes directly toward clothing, protective supplies, and food for families in need. Fully transparent, tax-deductible donations.</p>
+        <a href="#" class="btn btn-gold">Make a Donation</a>
+      </div>
+      <div class="involve-card reveal" style="transition-delay:0.1s">
+        <div class="involve-card-icon">👕</div>
+        <h3>Donate Clothes</h3>
+        <p>Clean out your closet with purpose. We collect, sort, and distribute clothing to families who've lost everything. Schedule a pickup from your apartment.</p>
+        <a href="#" class="btn btn-ghost">Donate Clothing</a>
+      </div>
+      <div class="involve-card reveal" style="transition-delay:0.2s">
+        <div class="involve-card-icon">🙋</div>
+        <h3>Volunteer</h3>
+        <p>Join our collection drives, help sort materials, or contribute your skills in outreach, logistics, or community engagement. Every hand matters.</p>
+        <a href="#" class="btn btn-ghost">Join as Volunteer</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust">
+  <div class="trust-inner">
+    <div class="trust-item">🏛️ <strong>Registered Foundation</strong></div>
+    <div class="trust-item">📋 <strong>80G Tax Exempt</strong></div>
+    <div class="trust-item">🤝 <strong>NGO Partnerships</strong></div>
+    <div class="trust-item">🎓 <strong>College Collaborations</strong></div>
+    <div class="trust-item">📊 <strong>Full Transparency</strong></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-brand-name">Matsya Foundation</div>
+      <p>A humanitarian foundation dedicated to supporting India's most vulnerable with dignity, trust, and compassion during monsoon season. Based in Chennai, Tamil Nadu.</p>
+    </div>
+    <div>
+      <h4>Navigate</h4>
+      <div class="footer-links">
+        <a href="#crisis">The Crisis</a>
+        <a href="#impact">Impact</a>
+        <a href="#calculator">Your Impact</a>
+        <a href="#matsya">Project Matsya</a>
+        <a href="#involve">Get Involved</a>
+      </div>
+    </div>
+    <div>
+      <h4>Get Involved</h4>
+      <div class="footer-links">
+        <a href="#">Donate</a>
+        <a href="#">Donate Clothes</a>
+        <a href="#">Volunteer</a>
+        <a href="#">Corporate CSR</a>
+      </div>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <div class="footer-links">
+        <a href="mailto:hello@matsyafoundation.org">hello@matsyafoundation.org</a>
+        <a href="#">Chennai, Tamil Nadu</a>
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Matsya Foundation. All rights reserved.</span>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+    </div>
+  </div>
+  <div class="data-note">
+    Data sources: National Disaster Management Authority (NDMA), Central Water Commission (CWC), Internal Displacement Monitoring Centre (IDMC), Tamil Nadu State Government, Greater Chennai Corporation (GCC), NIPFP Research, Aon Benfield/Munich Re reinsurance reports. Donation impact estimates based on comparable NGO benchmarks (Uday Foundation, Goonj, Plan India). All figures are approximations and may vary by region and season.
+  </div>
+</footer>
+
+<script>
+// ─── NAV SCROLL ───
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('solid', window.scrollY > 60);
+});
+
+// ─── SCROLL REVEAL ───
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// ─── ANIMATED COUNTERS ───
+const countObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    if (el.dataset.counted) return;
+    el.dataset.counted = 'true';
+    const target = parseFloat(el.dataset.target);
+    const isDecimal = target % 1 !== 0;
+    const duration = 2000;
+    const start = performance.now();
+    function tick(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = eased * target;
+      el.textContent = isDecimal ? current.toFixed(1) : Math.floor(current).toLocaleString('en-IN');
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.count').forEach(el => countObs.observe(el));
+
+// ─── DONATION CALCULATOR ───
+const slider = document.getElementById('donationSlider');
+const display = document.getElementById('amountDisplay');
+const presets = document.querySelectorAll('.preset-btn');
+
+function updateCalc(val) {
+  display.textContent = '₹' + parseInt(val).toLocaleString('en-IN');
+  // Impact formulas (based on NGO benchmarks)
+  document.getElementById('familiesClothed').textContent = Math.max(1, Math.floor(val / 500));
+  document.getElementById('mealsProvided').textContent = Math.floor(val / 11);
+  document.getElementById('homesProtected').textContent = Math.max(1, Math.floor(val / 800));
+  document.getElementById('peopleImpacted').textContent = Math.max(1, Math.floor(val / 500)) * 4;
+  // Update preset active state
+  presets.forEach(b => b.classList.toggle('active', parseInt(b.dataset.val) === parseInt(val)));
+}
+
+slider.addEventListener('input', e => updateCalc(e.target.value));
+presets.forEach(btn => {
+  btn.addEventListener('click', () => {
+    slider.value = btn.dataset.val;
+    updateCalc(btn.dataset.val);
+  });
+});
+updateCalc(1000);
+
+// ─── MOBILE NAV CLOSE ───
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+</script>
+</body>
+</html>
